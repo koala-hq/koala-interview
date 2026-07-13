@@ -1,0 +1,65 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "AI-assisted enquiry triage";
+}
+
+<div class="page-shell">
+    @if (Model.IsCreated)
+    {
+        <section class="completion-card" aria-labelledby="page-title" role="status">
+            <p class="eyebrow">Enquiry created</p>
+            <h1 id="page-title">The extracted details were saved</h1>
+            <p>The enquiry is now ready for the quote team.</p>
+        </section>
+    }
+    else
+    {
+        <header class="page-heading">
+            <div>
+                <p class="eyebrow">AI-assisted triage</p>
+                <h1 id="page-title">Review enquiry details</h1>
+                <p>AI has converted the client’s message into structured information.</p>
+            </div>
+            <span class="prototype-badge">Prototype</span>
+        </header>
+
+        <main class="review-grid" aria-labelledby="page-title">
+            <section class="source-card" aria-labelledby="source-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">Original source</p>
+                        <h2 id="source-title">Client message</h2>
+                    </div>
+                    <span class="message-meta">Received today</span>
+                </div>
+                <blockquote>“@Model.Extraction.ClientMessage”</blockquote>
+            </section>
+
+            <section class="extraction-card" aria-labelledby="extraction-title">
+                <div class="section-heading extraction-heading">
+                    <div>
+                        <p class="section-label">AI extraction</p>
+                        <h2 id="extraction-title">Enquiry information</h2>
+                    </div>
+                    <span class="field-count">@Model.Extraction.Fields.Count fields</span>
+                </div>
+
+                <dl class="extracted-fields">
+                    @foreach (var field in Model.Extraction.Fields)
+                    {
+                        <div class="extracted-field" data-field-key="@field.Key">
+                            <dt>@field.Label</dt>
+                            <dd>@field.Value</dd>
+                        </div>
+                    }
+                </dl>
+
+                <form method="post" class="create-form">
+                    <p>These AI-generated values will be used to create the enquiry.</p>
+                    <button class="button" type="submit">Create enquiry</button>
+                </form>
+            </section>
+        </main>
+    }
+</div>
