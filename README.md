@@ -12,8 +12,24 @@ You are not expected to finish the feature. At the end, explain what you changed
 
 ## Start the application
 
+If you already have the .NET 8 SDK:
+
 ```bash
 dotnet run
+```
+
+If you don't have .NET installed, use the setup script. It downloads a local copy of the SDK into `./.dotnet` (no admin rights, nothing installed system-wide) and starts the app.
+
+macOS / Linux:
+
+```bash
+./setup.sh
+```
+
+Windows (PowerShell):
+
+```powershell
+.\setup.ps1
 ```
 
 Open the URL printed in the terminal. The relevant experience is the home page.
