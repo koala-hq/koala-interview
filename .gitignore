@@ -1,5 +1,6 @@
 bin/
 obj/
+.dotnet/
 .DS_Store
 .idea/
 .vscode/
